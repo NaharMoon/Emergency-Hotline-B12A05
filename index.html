@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Hotline | জরুরি সেবা</title>
+    <link rel="shortcut icon" href="./assets/logo.png" type="image/x-icon" />
+
+    <!-- DaisyUI + Tailwind Browser CDN (like Deshi-Deals) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      /* Figma-ish gradient */
+      .hero-gradient {
+        background: linear-gradient(180deg, #013223 0%, #006747 50%, #013223 100%);
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#F3FFF6]">
+    <!-- Navbar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <nav class="w-11/12 mx-auto py-3 flex items-center justify-between">
+        <!-- Left: logo + name -->
+        <div class="flex items-center gap-3">
+          <img src="./assets/logo.png" alt="logo" class="w-10 h-10" />
+          <div class="leading-tight">
+            <h1 class="text-lg font-bold text-emerald-800">Emergency</h1>
+            <p class="text-sm font-semibold text-emerald-800 -mt-1">Service</p>
+          </div>
+        </div>
+
+        <!-- Right: counters -->
+        <div class="flex items-center gap-3">
+          <!-- Heart -->
+          <div
+            class="px-4 py-2 rounded-full bg-emerald-50 flex items-center gap-2"
+          >
+            <img src="./assets/heart.png" alt="heart" class="w-5 h-5" />
+            <span id="heartCount" class="font-bold text-emerald-900">0</span>
+          </div>
+
+          <!-- Coin -->
+          <div
+            class="px-4 py-2 rounded-full bg-emerald-50 flex items-center gap-2"
+          >
+            <img src="./assets/coin.png" alt="coin" class="w-5 h-5" />
+            <span id="coinCount" class="font-bold text-emerald-900">100</span>
+          </div>
+
+          <!-- Copy -->
+          <div
+            class="px-4 py-2 rounded-full bg-emerald-600 text-white flex items-center gap-2"
+          >
+            <span id="copyCount" class="font-bold">0</span>
+            <span class="text-sm font-semibold">Copy</span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-gradient text-white">
+      <div class="w-11/12 mx-auto py-10">
+        <div class="flex flex-col items-center text-center gap-4">
+          <img
+            src="./assets/logo-dark.png"
+            alt="bd logo"
+            class="w-16 h-16 rounded-full border border-white/40"
+          />
+
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-wide">
+            জরুরি সেবা ডিরেক্টরি
+          </h2>
+
+          <p class="text-sm md:text-base text-white/90 max-w-3xl">
+            Government Emergency Services at Your Fingertip – A Project by
+            Government of the People’s Republic of Bangladesh
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main -->
+    <main class="w-11/12 mx-auto py-10">
+      <section class="grid grid-cols-12 gap-6">
+        <!-- Card Section -->
+        <div class="col-span-12 lg:col-span-9">
+          <div
+            id="cardsContainer"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+        </div>
+
+        <!-- History Section -->
+        <aside class="col-span-12 lg:col-span-3">
+          <div class="bg-white rounded-2xl shadow-sm p-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <!-- clock icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="text-gray-700"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 6v6l4 2"></path>
+                </svg>
+                <h3 class="font-bold text-gray-800">Call History</h3>
+              </div>
+
+              <button id="clearHistoryBtn" class="btn btn-sm btn-success rounded-full">
+                Clear
+              </button>
+            </div>
+
+            <div id="historyList" class="mt-4 space-y-3">
+              <!-- items will be injected -->
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./script/index.js"></script>
+  </body>
+</html>
